@@ -19,6 +19,9 @@ rm -rf $1
 git clone --depth 1 -b v5 https://github.com/sbwml/openwrt_helloworld && mv -n openwrt_helloworld/{chinadns-ng,dae,daed,dns2socks-rust,dns2tcp,geoview,hysteria,ipt2socks,kcptun,lua-neturl,luci-app-dae,luci-app-daed,luci-app-homeproxy,luci-app-momo,luci-app-nikki,luci-app-openclash,luci-app-passwall,luci-app-passwall2,luci-app-ssr-plus,microsocks,mihomo-alpha,mihomo-meta,momo,naiveproxy,nikki,pdnsd,redsocks2,shadow-tls,shadowsocks-libev,shadowsocks-rust,shadowsocksr-libev,simple-obfs,sing-box,tcping,trojan-plus,trojan,tuic-client,v2ray-core,v2ray-geodata,v2ray-plugin,vmlinux-btf,xray-core,xray-plugin} ./ && rm -rf openwrt_helloworld
 curl -L -o ./patch-luci-app-ssr-plus.patch https://raw.githubusercontent.com/sbwml/openwrt_helloworld/refs/heads/v5/patch-luci-app-ssr-plus.patch
 
+# 相关设置
+sed -i 's|https://github.com/sbwml/openwrt_helloworld/releases/download/dns2socks|https://github.com/MinimaxFlora/openwrt_helloworld/releases/download/dns2socks|g' dns2socks/Makefile
+
 # ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
 : > /tmp/upstream_commit_msgs.txt
