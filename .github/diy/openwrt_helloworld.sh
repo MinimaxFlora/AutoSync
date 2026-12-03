@@ -16,7 +16,10 @@ rm -rf $1
 }
 
 # 科学插件
-git clone --depth 1 -b v5 https://github.com/sbwml/openwrt_helloworld && mv -n openwrt_helloworld/{chinadns-ng,dae,daed,dns2socks,dns2socks-rust,dns2tcp,geoview,hysteria,ipt2socks,kcptun,lua-neturl,luci-app-dae,luci-app-daed,luci-app-homeproxy,luci-app-momo,luci-app-nikki,luci-app-openclash,luci-app-passwall,luci-app-passwall2,luci-app-ssr-plus,microsocks,mihomo-alpha,mihomo-meta,momo,naiveproxy,nikki,pdnsd,redsocks2,shadow-tls,shadowsocks-libev,shadowsocks-rust,shadowsocksr-libev,simple-obfs,sing-box,tcping,trojan-plus,trojan,tuic-client,v2ray-core,v2ray-geodata,v2ray-plugin,vmlinux-btf,xray-core,xray-plugin} ./ && rm -rf openwrt_helloworld
+git clone --depth 1 -b v5 https://github.com/sbwml/openwrt_helloworld && mv -n openwrt_helloworld/{chinadns-ng,dns2socks,dns2socks-rust,dns2tcp,geoview,hysteria,ipt2socks,kcptun,lua-neturl,luci-app-homeproxy,luci-app-openclash,luci-app-passwall,luci-app-passwall2,luci-app-ssr-plus,microsocks,naiveproxy,pdnsd,redsocks2,shadow-tls,shadowsocks-libev,shadowsocks-rust,shadowsocksr-libev,simple-obfs,sing-box,tcping,trojan-plus,trojan,tuic-client,v2ray-core,v2ray-geodata,v2ray-plugin,xray-core,xray-plugin} ./ && rm -rf openwrt_helloworld
+git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-nikki && mv -n OpenWrt-nikki/{mihomo-meta,nikki,luci-app-nikki} ./ && rm -rf OpenWrt-nikki
+git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-momo && mv -n OpenWrt-momo/{momo,luci-app-momo} ./ && rm -rf OpenWrt-momo
+git clone --depth 1 -b master https://github.com/QiuSimons/luci-app-daeuniverse && mv -n openwrt_daeuniverse/{dae,honk,luci-app-daeuniverse} ./ && rm -rf openwrt_daeuniverse
 curl -L -o ./patch-luci-app-ssr-plus.patch https://raw.githubusercontent.com/sbwml/openwrt_helloworld/refs/heads/v5/patch-luci-app-ssr-plus.patch
 
 # 相关设置
