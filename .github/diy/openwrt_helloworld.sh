@@ -24,6 +24,7 @@ git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-momo && mv
 git clone --depth 1 -b main https://github.com/VIKINGYFY/packages && mv -n packages/{sing-box,luci-app-homeproxy} ./ && rm -rf packages
 git clone --depth 1 -b master https://github.com/QiuSimons/luci-app-daeuniverse openwrt_daeuniverse && mv -n openwrt_daeuniverse/{dae,honk,luci-app-daeuniverse} ./ && rm -rf openwrt_daeuniverse
 git clone --depth 1 -b master https://github.com/vernesong/openclash && mv -n openclash/luci-app-openclash ./ && rm -rf openclash
+git clone --depth 1 -b dev https://github.com/fw876/helloworld && mv -n helloworld/{dns2socks-rust,dns2tcp,gn,lua-neturl,redsocks2,shadowsocks-libev,tuic-client,luci-app-ssr-plus} ./ && rm -rf helloworld
 
 # ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
