@@ -18,7 +18,7 @@ rm -rf $1
 # 科学插件
 git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall && mv -n openwrt-passwall/luci-app-passwall ./ && rm -rf openwrt-passwall
 git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall2 && mv -n openwrt-passwall2/luci-app-passwall2 ./ && rm -rf openwrt-passwall2
-git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall-packages && mv -n openwrt-passwall-packages/{chinadns-ng,dns2socks,geoview,hysteria,ipt2socks,microsocks,naiveproxy,shadow-tls,shadowsocks-rust,shadowsocksr-libev,simple-obfs,smartdns,tcping,v2ray-geodata,v2ray-plugin,xray-core,xray-plugin} ./ && rm -rf openwrt-passwall-packages
+git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall-packages && mv -n openwrt-passwall-packages/{chinadns-ng,dns2socks,geoview,hysteria,ipt2socks,microsocks,naiveproxy,shadow-tls,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-geodata,v2ray-plugin,xray-core,xray-plugin} ./ && rm -rf openwrt-passwall-packages
 git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-nikki && mv -n OpenWrt-nikki/{mihomo-meta,nikki,luci-app-nikki} ./ && rm -rf OpenWrt-nikki
 git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-momo && mv -n OpenWrt-momo/{momo,luci-app-momo} ./ && rm -rf OpenWrt-momo
 git clone --depth 1 -b main https://github.com/VIKINGYFY/packages && mv -n packages/{sing-box,luci-app-homeproxy} ./ && rm -rf packages
