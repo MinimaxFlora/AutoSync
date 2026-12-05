@@ -45,11 +45,11 @@ jobs:
             ! -name '.github' \
             ! -name 'LICENSE' \
             ! -name 'README.md' \
-            ! -name 'README_zh.md' \
+            ! -name 'README_ZH.md' \
             -exec rm -rf {} +
 
           # 确保这三个文件与 HEAD 保持一致
-          git checkout HEAD -- LICENSE README.md README_zh.md 2>/dev/null || true
+          git checkout HEAD -- LICENSE README.md README_ZH.md 2>/dev/null || true
 
           "$GITHUB_WORKSPACE/.github/diy/openwrt_helloworld.sh"
           bash "$GITHUB_WORKSPACE/.github/diy/convert_translation.sh"
@@ -99,8 +99,9 @@ jobs:
 
           # 统一保护这三个文件不被暂存或删除
           protect_docs() {
-            git reset HEAD -- LICENSE README.md README_zh.md 2>/dev/null || true
-            git checkout -- LICENSE README.md README_zh.md 2>/dev/null || true
+            local docs=(LICENSE README.md README_ZH.md)
+            git reset HEAD -- "${docs[@]}" 2>/dev/null || true
+            git checkout HEAD -- "${docs[@]}" 2>/dev/null || true
           }
 
           git add -A
@@ -141,7 +142,7 @@ jobs:
             ':(exclude)diy/**' \
             ':(exclude)LICENSE' \
             ':(exclude)README.md' \
-            ':(exclude)README_zh.md' \
+            ':(exclude)README_ZH.md' \
             | awk -F/ 'NF>1{print $1}' | sort -u)
 
           git reset HEAD -- . 2>/dev/null || git reset 2>/dev/null || true
@@ -177,7 +178,7 @@ jobs:
             ':(exclude)diy/**' \
             ':(exclude)LICENSE' \
             ':(exclude)README.md' \
-            ':(exclude)README_zh.md'
+            ':(exclude)README_ZH.md'
           protect_docs
 
           if ! git diff --cached --quiet; then
