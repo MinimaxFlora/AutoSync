@@ -22,9 +22,8 @@ git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall
 git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall-packages && mv -n openwrt-passwall-packages/{chinadns-ng,dns2socks,geoview,hysteria,ipt2socks,microsocks,naiveproxy,shadow-tls,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-geodata,v2ray-plugin,xray-core,xray-plugin} ./ && rm -rf openwrt-passwall-packages
 git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-nikki && mv -n OpenWrt-nikki/{nikki,luci-app-nikki} ./ && rm -rf OpenWrt-nikki
 git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-momo && mv -n OpenWrt-momo/{momo,luci-app-momo} ./ && rm -rf OpenWrt-momo
-git clone --depth 1 -b master https://github.com/immortalwrt/homeproxy luci-app-homeproxy
+git clone --depth 1 -b v5 https://github.com/sbwml/openwrt_helloworld && mv -n openwrt_helloworld/{sing-box,luci-app-homeproxy} ./ && rm -rf openwrt_helloworld
 git clone --depth 1 -b master https://github.com/QiuSimons/vmlinux-btf
-git clone --depth 1 -b master https://github.com/immortalwrt/packages imm_packages && mv -n imm_packages/net/sing-box ./ && rm -rf imm_packages
 git clone --depth 1 -b master https://github.com/QiuSimons/luci-app-daeuniverse openwrt_daeuniverse && mv -n openwrt_daeuniverse/{dae,honk,luci-app-daeuniverse} ./ && rm -rf openwrt_daeuniverse
 git clone --depth 1 -b master https://github.com/vernesong/openclash && mv -n openclash/luci-app-openclash ./ && rm -rf openclash
 git clone --depth 1 -b master https://github.com/fcshark-org/openwrt-fchomo && mv -n openwrt-fchomo/{luci-app-fchomo,mihomo} ./ && rm -rf openwrt-fchomo
