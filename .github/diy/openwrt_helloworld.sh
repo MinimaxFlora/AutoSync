@@ -29,9 +29,6 @@ git clone --depth 1 -b master https://github.com/vernesong/openclash && mv -n op
 git clone --depth 1 -b master https://github.com/fcshark-org/openwrt-fchomo && mv -n openwrt-fchomo/{luci-app-fchomo,mihomo} ./ && rm -rf openwrt-fchomo
 git clone --depth 1 -b dev https://github.com/fw876/helloworld && mv -n helloworld/{dns2socks-rust,dns2tcp,gn,lua-neturl,redsocks2,shadowsocks-libev,tuic-client,luci-app-ssr-plus} ./ && rm -rf helloworld
 
-# 通用设置
-sed -i 's|include ../../lang/golang/golang-package.mk|include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk|g' sing-box/Makefile
-
 # ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
 : > /tmp/upstream_commit_msgs.txt
