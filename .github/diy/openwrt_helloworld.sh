@@ -23,6 +23,7 @@ git clone --depth 1 -b main https://github.com/Openwrt-Passwall/openwrt-passwall
 git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-nikki && mv -n OpenWrt-nikki/{nikki,luci-app-nikki} ./ && rm -rf OpenWrt-nikki
 git clone --depth 1 -b main https://github.com/nikkinikki-org/OpenWrt-momo && mv -n OpenWrt-momo/{momo,luci-app-momo} ./ && rm -rf OpenWrt-momo
 git clone --depth 1 -b v5 https://github.com/sbwml/openwrt_helloworld && mv -n openwrt_helloworld/{sing-box,luci-app-homeproxy} ./ && rm -rf openwrt_helloworld
+git clone --depth 1 -b v5 https://github.com/sbwml/luci-app-mosdns openwrt_mosdns && mv -n openwrt_mosdns/{geo2txt,mosdns,luci-app-mosdns} ./ && rm -rf openwrt_mosdns
 git clone --depth 1 -b master https://github.com/QiuSimons/vmlinux-btf
 git clone --depth 1 -b master https://github.com/QiuSimons/luci-app-daeuniverse openwrt_daeuniverse && mv -n openwrt_daeuniverse/{dae,honk,luci-app-daeuniverse} ./ && rm -rf openwrt_daeuniverse
 git clone --depth 1 -b master https://github.com/vernesong/openclash && mv -n openclash/luci-app-openclash ./ && rm -rf openclash
