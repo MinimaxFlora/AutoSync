@@ -19,6 +19,7 @@ rm -rf $1
 git clone --depth 1 -b master https://github.com/jerrykuku/luci-theme-argon
 git clone --depth 1 https://github.com/eamonxg/luci-theme-aurora
 git clone --depth 1 https://github.com/eamonxg/luci-app-aurora-config
+git clone --depth 1 https://github.com/mrjoechen/luci-theme-carbon
 git clone --depth 1 https://github.com/eamonxg/luci-theme-shadcn
 git clone --depth 1 https://github.com/LazuliKao/luci-theme-fluent
 git clone --depth 1 https://github.com/anothaDev/luci-theme-vantage
