@@ -46,7 +46,7 @@ sed -i "s/option primary '#5e72e4'/option primary '#F4A7B9'/g" luci-theme-argon/
 sed -i "s/option mode 'normal'/option mode 'light'/g" luci-theme-argon/root/etc/config/argon
 sed -i 's#include ../../luci.mk#include $(TOPDIR)/feeds/luci/luci.mk#g' luci-theme-design/Makefile
 
-### 提前保存各包的上游最新 commit 信息（在删除 .git 之前）###
+# ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
 : > /tmp/upstream_commit_msgs.txt
 for dir in */; do
@@ -56,6 +56,6 @@ for dir in */; do
     [ -n "$msg" ] && printf '%s|%s\n' "$pkg" "$msg" >> /tmp/upstream_commit_msgs.txt
 done
 echo "已保存 $(wc -l < /tmp/upstream_commit_msgs.txt) 个包的 commit 信息"
-rm -rf ./*/.git ./*/.gitattributes ./*/.svn ./*/.github ./*/.gitignore
 
+rm -rf ./*/.git ./*/.gitattributes ./*/.svn ./*/.github ./*/.gitignore
 exit 0
