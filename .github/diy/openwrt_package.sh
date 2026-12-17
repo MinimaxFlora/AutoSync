@@ -29,10 +29,12 @@ git clone --depth 1 -b openwrt-25.12 https://github.com/coolsnowwolf/luci && mv 
 git clone --depth 1 https://github.com/sbwml/luci-app-ramfree
 git clone --depth 1 -b openwrt-25.12 https://github.com/MinimaxFlora/autocore
 git clone --depth 1 https://github.com/MinimaxFlora/luci-app-adguardhome
-git clone --depth 1 https://github.com/sbwml/openwrt_pkgs && mv -n openwrt_pkgs/{luci-app-socat,luci-app-eqos,luci-app-netspeedtest,speedtest-cli} ./ ; rm -rf openwrt_pkgs
+git clone --depth 1 https://github.com/sbwml/luci-app-webdav
+git clone --depth 1 https://github.com/sbwml/openwrt_pkgs && mv -n openwrt_pkgs/{luci-app-socat,luci-app-eqos,luci-app-netspeedtest,luci-app-rtp2httpd,luci-app-vlmcsd,rtp2httpd,speedtest-cli,vlmcsd} ./ ; rm -rf openwrt_pkgs
 git clone --depth 1 https://github.com/sbwml/luci-app-diskman openwrt-diskman && mv -n openwrt-diskman/luci-app-diskman ./ ; rm -rf openwrt-diskman
 git clone --depth 1 https://github.com/sbwml/luci-app-mentohust openwrt-mentohust && mv -n openwrt-mentohust/{mentohust,luci-app-mentohust} ./ ; rm -rf openwrt-mentohust
 git clone --depth 1 -b main https://github.com/sbwml/luci-app-quickfile openwrt-quickfile && mv -n openwrt-quickfile/{quickfile,luci-app-quickfile} ./ ; rm -rf openwrt-quickfile
+git clone --depth 1 -b main https://github.com/linkease/openwrt-app-actions && mv -n openwrt-app-actions/luci-app-ap-modem ./ ; rm -rf openwrt-quickfile
 git clone --depth 1 -b v5 https://github.com/sbwml/luci-app-mosdns openwrt-mosdns && mv -n openwrt-mosdns/{mosdns,geo2txt,luci-app-mosdns} ./ ; rm -rf openwrt-mosdns
 git clone --depth 1 -b main https://github.com/sbwml/luci-app-airconnect openwrt-airconnect && mv -n openwrt-airconnect/{airconnect,luci-app-airconnect} ./ ; rm -rf openwrt-airconnect
 git clone --depth 1 -b main https://github.com/sbwml/luci-app-openlist2 openwrt-openlist2 && mv -n openwrt-openlist2/{openlist2,luci-app-openlist2} ./ ; rm -rf openwrt-openlist2
