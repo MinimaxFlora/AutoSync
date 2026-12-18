@@ -27,6 +27,8 @@ git clone --depth 1 https://github.com/sbwml/packages_utils_runc runc
 # 只剩深度不对的 luci.mk、golang-package.mk 需修正
 sed -i 's|include ../../luci.mk|include $(TOPDIR)/feeds/luci/luci.mk|' luci-app-dockerman/Makefile
 sed -i 's|include ../../lang/golang/golang-package.mk|include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk|' runc/Makefile
+# SDK 容器镜像带 TARGET 环境变量，docker/cli 把它当输出目录，产物会写偏
+sed -i 's|VERSION=$(PKG_VERSION) \\|VERSION=$(PKG_VERSION) \\\n\t\tTARGET=$(PKG_BUILD_DIR)/build \\|' docker/Makefile
 
 # ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
