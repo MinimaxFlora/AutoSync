@@ -17,20 +17,17 @@ rm -rf $1
 
 ### 通用插件 ###
 git clone --depth 1 -b openwrt-25.12 https://github.com/sbwml/luci-app-dockerman
-git clone --depth 1 https://github.com/sbwml/packages_utils_docker
-git clone --depth 1 https://github.com/sbwml/packages_utils_dockerd
-git clone --depth 1 https://github.com/sbwml/packages_utils_containerd
-git clone --depth 1 https://github.com/sbwml/packages_utils_runc
+git clone --depth 1 https://github.com/sbwml/packages_utils_docker docker
+git clone --depth 1 https://github.com/sbwml/packages_utils_dockerd dockerd
+git clone --depth 1 https://github.com/sbwml/packages_utils_containerd containerd
+git clone --depth 1 https://github.com/sbwml/packages_utils_runc runc
 
 # 相关设置
-# 上游 Makefile 按 packages/luci feed 布局写相对路径，本仓为扁平目录，同步时修正
+# 目录已改名为上游名，../docker、../containerd 等相对路径可直接用；
+# 只剩深度不对的 luci.mk、golang-package.mk 和本仓没有的 tini 需修正
 sed -i 's|include ../../luci.mk|include $(TOPDIR)/feeds/luci/luci.mk|' luci-app-dockerman/Makefile
-sed -i 's|include ../../lang/golang/golang-package.mk|include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk|' packages_utils_runc/Makefile
-sed -i 's|../dockerd/git-short-commit.sh|../packages_utils_dockerd/git-short-commit.sh|' packages_utils_docker/Makefile
-sed -i 's|../containerd/Makefile|../packages_utils_containerd/Makefile|' packages_utils_dockerd/Makefile
-sed -i 's|../runc/Makefile|../packages_utils_runc/Makefile|' packages_utils_dockerd/Makefile
-sed -i 's|../tini/Makefile|$(TOPDIR)/feeds/packages/utils/tini/Makefile|' packages_utils_dockerd/Makefile
-sed -i 's|"../docker/Makefile"|"../packages_utils_docker/Makefile"|' packages_utils_dockerd/Makefile
+sed -i 's|include ../../lang/golang/golang-package.mk|include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk|' runc/Makefile
+sed -i 's|../tini/Makefile|$(TOPDIR)/feeds/packages/utils/tini/Makefile|' dockerd/Makefile
 
 # ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
