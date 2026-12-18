@@ -24,10 +24,9 @@ git clone --depth 1 https://github.com/sbwml/packages_utils_runc runc
 
 # 相关设置
 # 目录已改名为上游名，../docker、../containerd 等相对路径可直接用；
-# 只剩深度不对的 luci.mk、golang-package.mk 和本仓没有的 tini 需修正
+# 只剩深度不对的 luci.mk、golang-package.mk 需修正
 sed -i 's|include ../../luci.mk|include $(TOPDIR)/feeds/luci/luci.mk|' luci-app-dockerman/Makefile
 sed -i 's|include ../../lang/golang/golang-package.mk|include $(TOPDIR)/feeds/packages/lang/golang/golang-package.mk|' runc/Makefile
-sed -i 's|../tini/Makefile|$(TOPDIR)/feeds/packages/utils/tini/Makefile|' dockerd/Makefile
 
 # ── 提前保存各包的上游最新 commit 信息（在删除 .git 之前）──
 echo "保存上游 commit 信息..."
