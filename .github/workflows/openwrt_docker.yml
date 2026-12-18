@@ -37,7 +37,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           chmod +x .github/diy/openwrt_docker.sh
           git clone -b master https://github.com/MinimaxFlora/openwrt_docker.git
-          cd openwrt_package
+          cd openwrt_docker
 
           # 保留 .git、.github 以及根目录文档/协议文件，只清除包目录
           find . -mindepth 1 -maxdepth 1 \
